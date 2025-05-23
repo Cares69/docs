@@ -1,0 +1,24 @@
+{
+  "loadErrors": [],
+  "consoleLogs": [
+    "Inline script after script.js starting.",
+    "Inline script after script.js finished.",
+    "Button clicked via inline onclick."
+  ],
+  "initialState": {
+    "resultsSectionVisible": true,
+    "summarySectionVisible": true,
+    "numExtractionsValue": "10"
+  },
+  "interactionErrors": [
+    "Console error: Error calling globalTestFunction from inline script: globalTestFunction is not defined ReferenceError: globalTestFunction is not defined\n    at about:blank:4:26\n    at Script.runInContext (node:vm:134:12)\n    at Object.runInContext (node:vm:282:6)\n    at processJavaScript (/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:237:10)\n    at HTMLScriptElementImpl._innerEval (/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:172:5)\n    at /app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:113:12\n    at ResourceQueue.push (/app/node_modules/jsdom/lib/jsdom/browser/resources/resource-queue.js:53:16)\n    at HTMLScriptElementImpl._fetchInternalScript (/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:112:21)\n    at HTMLScriptElementImpl._eval (/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:166:12)\n    at HTMLScriptElementImpl._poppedOffStackOfOpenElements (/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLScriptElement-impl.js:129:10)"
+  ],
+  "outputVerification": {
+    "resultsSectionVisibleAfterClick": true,
+    "summarySectionVisibleAfterClick": true,
+    "totalCasesText": "0",
+    "numResultCases": 0,
+    "firstCaseContent": "No .case-result elements found.",
+    "resultsSectionInnerHTML": "\n            <h2>Risultati</h2>\n            <!-- Results will be dynamically inserted here by script.js -->\n        "
+  }
+}
