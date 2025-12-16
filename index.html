@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Metodo PalMiRo di DONATELLA</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { width: 800px; margin: auto; }
+        .input-section, .results-section, .summary-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .input-section label { margin-right: 10px; }
+        .case-result { /* Matched to .case-result used in script.js */
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .case-result:last-child { border-bottom: none; }
+        .highlight { color: red; font-weight: bold; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 3px; word-wrap: break-word; white-space: pre-wrap;}
+        hr { border: 0; border-top: 1px solid #ccc; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Metodo PalMiRo di DONATELLA</h1>
+        <p><em>list by GioRyuKen72</em></p>
+
+        <div class="input-section">
+            <label for="numExtractions">Quante estrazioni controllo?</label>
+            <input type="number" id="numExtractions" value="10" min="1">
+            <!-- MODIFIED: Added inline onclick -->
+            <button id="calculateButton" onclick="console.log('Button clicked via inline onclick.'); globalTestFunction(); calculatePredictions();">Calcola Previsioni</button>
+        </div>
+
+        <!-- Sections are now visible by default as DOMContentLoaded listener that hid them is commented out in script.js for this test -->
+        <div class="results-section" id="resultsSection">
+            <h2>Risultati</h2>
+            <!-- Results will be dynamically inserted here by script.js -->
+        </div>
+
+        <div class="summary-section" id="summarySection">
+            <h3>Riepilogo</h3>
+            <p>Casi totali analizzati che sono la 5a del mese: <span id="totalCases">0</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- ADDED: Inline script for testing globalTestFunction and basic logging -->
+    <script>
+        console.log("Inline script after script.js starting.");
+        try {
+            var result = globalTestFunction(); // Call the function
+            console.log("globalTestFunction call attempted. Return value (if any): " + result);
+            // Additional check to see if the DOM manipulation inside globalTestFunction worked immediately
+            var totalCasesElem = document.getElementById('totalCases');
+            if (totalCasesElem) {
+                console.log("Value of totalCases span after globalTestFunction call: '" + totalCasesElem.textContent + "'");
+            }
+        } catch (e) {
+            console.error("Error calling globalTestFunction from inline script: " + e.message, e.stack);
+        }
+        console.log("Inline script after script.js finished.");
+    </script>
+</body>
+</html>
