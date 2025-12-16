@@ -16,7 +16,7 @@ async function runTests() {
     try {
         const htmlPath = path.resolve(__dirname, 'index.html');
         const htmlContent = fs.readFileSync(htmlPath, 'utf-8');
-        
+
         const dom = new JSDOM(htmlContent, {
             runScripts: "dangerously",
             resources: "usable",
@@ -51,7 +51,7 @@ async function runTests() {
                 document.addEventListener('DOMContentLoaded', resolve, { once: true });
             }
         });
-        
+
         await new Promise(resolve => setTimeout(resolve, 200)); // Increased timeout slightly for more complex script
 
         // 1. Load and Initial State (already captured by console logs from script.js)
@@ -59,7 +59,7 @@ async function runTests() {
         if (!scriptTag) {
             results.loadErrors.push("script.js tag not found in HTML.");
         }
-        
+
         const resultsSection = document.getElementById('resultsSection');
         const summarySection = document.getElementById('summarySection');
         const numExtractionsInput = document.getElementById('numExtractions');
@@ -67,7 +67,7 @@ async function runTests() {
         results.initialState.resultsSectionVisible = resultsSection ? resultsSection.style.display !== 'none' : 'not found';
         results.initialState.summarySectionVisible = summarySection ? summarySection.style.display !== 'none' : 'not found';
         results.initialState.numExtractionsValue = numExtractionsInput ? numExtractionsInput.value : 'not found';
-        
+
         // 2. Simulate User Interaction & Calculation
         if (!numExtractionsInput) {
             results.interactionErrors.push("numExtractions input not found.");
@@ -82,19 +82,19 @@ async function runTests() {
             try {
                 const event = new window.MouseEvent('click', { bubbles: true, cancelable: true });
                 calculateButton.dispatchEvent(event);
-                await new Promise(resolve => setTimeout(resolve, 500)); 
+                await new Promise(resolve => setTimeout(resolve, 500));
             } catch (e) {
                 results.interactionErrors.push(`Error during click/calculation: ${e.message} ${e.stack}`);
             }
         }
-        
+
         // 3. Verify Output
         results.outputVerification.resultsSectionVisibleAfterClick = resultsSection ? resultsSection.style.display !== 'none' : 'not found';
         results.outputVerification.summarySectionVisibleAfterClick = summarySection ? summarySection.style.display !== 'none' : 'not found';
 
         const totalCasesP = document.getElementById('totalCases');
         results.outputVerification.totalCasesText = totalCasesP ? totalCasesP.textContent : 'not found';
-        
+
         if (resultsSection) {
             results.outputVerification.numResultCases = resultsSection.querySelectorAll('.case-result').length;
             const firstResultCase = resultsSection.querySelector('.case-result');
@@ -106,7 +106,7 @@ async function runTests() {
                 results.outputVerification.firstCaseContent.hasAmbata = firstResultCase.innerHTML.includes("Ambata:");
                 results.outputVerification.firstCaseContent.hasAbbinamenti = firstResultCase.innerHTML.includes("Abbinamenti:");
                 results.outputVerification.firstCaseContent.hasWheels = firstResultCase.innerHTML.includes("Ruote: MI, PA, RO, NZ, TT");
-                
+
                 const naplesNumbersStrongTags = firstResultCase.querySelectorAll('p:nth-of-type(1) strong');
                 results.outputVerification.firstCaseContent.highlightedNumbersCount = naplesNumbersStrongTags.length;
                 results.outputVerification.firstCaseContent.Es1Es5Highlighted = naplesNumbersStrongTags.length >= 2;
